@@ -1,5 +1,9 @@
 #include <iostream>
 #include <cmath>
+#include <chrono>
+#include <ctime>
+#include <thread>
+#include <string>
 using namespace std;
 
 // Soal 8: Number triangle
@@ -106,11 +110,93 @@ int main() {
     // 125 seconds = 2 min 5 s
     */
 
-    int n;
+    // int n;
 
-    cout << "Enter a number: ";
+    // cout << "Enter a number: ";
+    // cin >> n;
+
+    // cout << "Sum of digits: " << sumDigits(n) << endl;
+
+    // T1 [steady_clock = ukur elapsed time]
+    /*
+    auto start = chrono::steady_clock::now(); // start = waktu mulai
+   
+    // work
+    long long sum = 0;
+    for (int i = 1; i <= 100000; i++){
+        sum += i;  //1+2+3+...+1000000
+    }
+
+    // calc elapsed time
+    auto end = chrono::steady_clock::now(); // end = waktu stop
+    auto elapsed = chrono::duration_cast<chrono::microseconds>(end - start);
+
+    cout << "Sum: " << sum << endl;
+    cout << "Time: " << elapsed.count() << " microseconds." << endl;
+    */
+
+    // T2 [duration_cast = convert waktu]
+    // duration_cast => convert seconds ke minutes vice versa, hour ke milliseconds
+    // duration => convert seconds ke seconds (lebih kecil) => seconds to milliseconds
+    /*
+    chrono::seconds total(90);
+    chrono::minutes m = chrono::duration_cast<chrono::minutes>(total);
+  
+    chrono::seconds rest = total - m; //90 - 60 = 30
+    cout << total.count() << " s = " << m.count() << " min " << rest.count() << " s" << endl;
+
+    chrono::milliseconds ms = total;
+    cout << "In milliseconds: " << ms.count() << endl;
+
+    chrono::duration<double> secs = chrono::milliseconds(2750); //2750,0 ms -> 2,7500 s
+    cout << "2750 ms = " << secs.count() << " s" << endl;
+
+    chrono::milliseconds ms1(2750);
+    chrono::seconds secs1 = chrono::duration_cast<chrono::seconds>(ms1);
+    cout << secs1.count() << endl;
+    */
+
+    // T3 (system_clock)
+    /*
+    auto today = chrono::system_clock::now();
+    time_t t = chrono::system_clock::to_time_t(today);
+    cout << "Started at: " << ctime(&t);
+    
+    // work
+    for (int i = 3; i >= 1; i--){
+        cout << i << "..." << endl;
+        this_thread::sleep_for(chrono::seconds(1));
+    }
+
+    cout << "GO! Type anything: ";
+    auto start = chrono::system_clock::now(); //waktu start
+    string answer;
+    getline(cin, answer);
+    auto end = chrono::system_clock::now(); //waktu end 
+
+    chrono::duration<double> reaction = end - start;
+    cout << "Your reaction time: " << reaction.count() << " seconds" << endl;
+    */
+
+    // 12 
+    int n;
+    cout << "Input n: ";
     cin >> n;
 
-    cout << "Sum of digits: " << sumDigits(n) << endl;
-    
+    auto start = chrono::steady_clock::now(); // start = waktu mulai
+
+    // work
+    long long sum = 0;
+    for (int i = 1; i <= n; i++){
+        sum += i;  //1+2+3+...+n
+    }
+
+    // calc elapsed time
+    auto end = chrono::steady_clock::now(); // end = waktu stop
+    auto elapsed = chrono::duration_cast<chrono::microseconds>(end - start);
+
+    cout << "Sum: " << sum << endl;
+    cout << "Time: " << elapsed.count() << " microseconds." << endl;
+
+    return 0;
 }
